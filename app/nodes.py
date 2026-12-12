@@ -21,6 +21,7 @@ from .countries import countries_for_prompt, country_currency, is_supported
 from .fetch import run_fetch
 from .llm import LLMFailure
 from .prompts import ASSESS_SYSTEM, BATCH_SYSTEM, BRIEF_SYSTEM, BROADEN_SYSTEM, PLAN_SYSTEM
+from .skill_scan import scan_skills
 from .schemas import (
     BatchAnalysis, BriefDraft, ExtraTitles, MarketBrief, PlanEdit, RequestAssessment, SearchPlanOut,
 )
@@ -301,10 +302,23 @@ async def merge_analysis(state: AgentState) -> dict[str, Any]:
         for it in br["items"]:
             extractions.setdefault(it["posting_id"], it)
     failed_n = sum(len(f["posting_ids"]) for f in state.get("batch_failures", []))
+    # Recall booster: union the model's skills with a literal keyword scan of the posting's own text.
+    by_id = {p["id"]: p for p in state["postings"]}
+    scan_added = 0
+    for pid, e in list(extractions.items()):
+        if not e["relevant"] or pid not in by_id:
+            continue
+        p = by_id[pid]
+        scanned = scan_skills(f"{p['title']}. {p['description']}")
+        known = {analysis.skill_key(s) for s in e["skills"]}
+        extra = [s for s in scanned if analysis.skill_key(s) not in known]
+        scan_added += len(extra)
+        extractions[pid] = {**e, "skills_scan": scanned, "skills": list(e["skills"]) + extra}
     currency = state["resolved"]["currency"]
     stats = analysis.compute_stats(state["postings"], extractions, state.get("query_log", []),
                                    state["plan"], country_currency(state["resolved"]["country"]) or currency,
                                    failed_batch_postings=failed_n)
+    stats["quality"]["skill_mentions_added_by_scan"] = scan_added
     table = []
     for p in state["postings"]:
         e = extractions.get(p["id"])
@@ -313,6 +327,7 @@ async def merge_analysis(state: AgentState) -> dict[str, Any]:
                       "created": p["created"], "url": p["url"],
                       "relevant": None if e is None else e["relevant"],
                       "normalised_title": (e or {}).get("title", ""), "skills": (e or {}).get("skills", []),
+                      "skills_from_scan": (e or {}).get("skills_scan", []),
                       "salary_annual": annual, "salary_status": status})
     return {"stats": stats, "analysed_postings": table}
 
@@ -454,9 +469,12 @@ def build_run_notes(state: AgentState) -> dict[str, Any]:
             salary_notes.append(f"{comp['outliers_excluded']} implausible salary values were excluded as outliers.")
     assumptions = list(state.get("assumptions", []))
     if stats and stats["quality"]["snippet_limited"]:
+        added = stats["quality"].get("skill_mentions_added_by_scan", 0)
         assumptions.append(
-            f"Skill shares are lower bounds: the jobs source supplies only about {stats['quality']['avg_description_chars']} "
-            "characters of each ad, so skills mentioned later in the ad are not seen.")
+            "Skills combine the model's reading of each ad with a keyword scan of well-known skills "
+            f"(the scan added {added} skill mentions the model had not listed). Shares are still lower bounds: "
+            f"the jobs source supplies only about {stats['quality']['avg_description_chars']} characters of each ad, "
+            "so skills mentioned later in the ad are not seen.")
     searches = [{k: v for k, v in q.items() if v not in ("", None)} for q in state.get("query_log", [])]
     return {
         "questions_asked": state.get("qa_log", []),

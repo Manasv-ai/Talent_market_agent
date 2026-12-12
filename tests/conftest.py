@@ -90,6 +90,7 @@ class FakeLLM:
     def __init__(self):
         self.fail_batches: set[int] = set()
         self.bad_brief = False
+        self.no_skills = False
         self.fail_tasks: set[str] = set()
         self.calls: list[str] = []
 
@@ -153,7 +154,7 @@ class FakeLLM:
         for m in re.finditer(r"\[(\d+)\] Title: (.*?) \| Company.*?\nText: (.*?)(?=\n\n\[|\Z)", human, re.S):
             idx, title, text = int(m.group(1)), m.group(2), m.group(3)
             rel = "analyst" in title.lower() and "data" in title.lower()
-            skills = [s for s in SKILLS_IN_TEXT if s.lower() in text.lower()]
+            skills = [] if self.no_skills else [s for s in SKILLS_IN_TEXT if s.lower() in text.lower()]
             items.append(PostingExtraction(idx=idx, relevant=rel, title="Data Analyst" if rel else "", skills=skills))
         return BatchAnalysis(items=items)
 
