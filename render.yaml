@@ -1,0 +1,27 @@
+# Render Blueprint. Persistent disks require a paid instance type (Starter or above).
+services:
+  - type: web
+    name: talent-market-scout
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    # ONE worker on purpose: run tracking and rate limiting are in-process.
+    startCommand: uvicorn app.api:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: ADZUNA_APP_ID
+        sync: false
+      - key: ADZUNA_APP_KEY
+        sync: false
+      - key: CHECKPOINT_DB
+        value: /var/data/checkpoints.sqlite
+      - key: CORS_ORIGINS
+        value: "*"
+    disk:
+      name: scout-data
+      mountPath: /var/data
+      sizeGB: 1

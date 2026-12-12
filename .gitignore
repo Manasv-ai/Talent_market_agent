@@ -1,0 +1,13 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/*.sqlite*
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.DS_Store
+# Do not commit the assessment brief
+Joveo_Talent_Agent_Assessment.pdf
