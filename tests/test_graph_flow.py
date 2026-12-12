@@ -221,3 +221,17 @@ async def test_thin_pay_data_is_flagged_and_pay_and_volume_findings_always_appea
     # short ad snippets: skill findings can never be High, and the brief says why
     assert all(i["confidence"] != "High" for i in brief["insights"] if i["category"] == "skills")
     assert any("lower bounds" in a for a in out["result"]["run_notes"]["assumptions"])
+
+
+async def test_keyword_scan_recovers_skills_the_model_missed(fake_llm, fake_adzuna):
+    fake_llm.no_skills = True                     # the model extracts nothing at all
+    fake_adzuna([raw_job(i) for i in range(40)])  # every ad literally names SQL, Python, Power BI, Postgres(QL)
+    graph = build_graph(MemorySaver())
+    out = await graph.ainvoke({"request": {"role": "Data Analyst", "location": "Bangalore"}}, cfg("t15"))
+    brief = out["result"]["brief"]
+    skills = {s["skill"]: s["postings_count"] for s in brief["recommendations"]["top_skills"]}
+    assert skills["SQL"] == 40 and skills["Python"] == 40 and skills["Power BI"] == 40 and skills["PostgreSQL"] == 40
+    assert any("keyword scan" in a and "lower bounds" in a for a in out["result"]["run_notes"]["assumptions"])
+    posts = (await graph.aget_state(cfg("t15"))).values["analysed_postings"]
+    assert "SQL" in posts[0]["skills_from_scan"]
+    assert all(i["confidence"] != "High" for i in brief["insights"] if i["category"] == "skills")

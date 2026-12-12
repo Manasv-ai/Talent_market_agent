@@ -27,7 +27,7 @@ clear message if the country is still unknown). Pause 2 (optional) shows the sea
 The API runs the graph in a background task and the UI polls, so long runs never hit a proxy timeout.
 
 ## Failure modes (honest list)
-- **Thin text.** Skills come from ~500-character snippets, so they are under-counted and biased towards what appears early in an ad.
+- **Thin text.** Skills come from ~500-character snippets, so they are under-counted and biased towards what appears early in an ad. A deterministic keyword scan of ~120 known skills is unioned with Gemini's extraction to recover obvious misses, but it cannot see text the source never supplies, and it skips ambiguous words ("Go", "R") to protect precision.
 - **Relevance is judged twice.** A token screen decides whether to broaden; the LLM decides final relevance. Unusual titles can fail the screen
   and trigger an unnecessary broadening, which widens the net with noisier postings.
 - **Outlook is a heuristic.** Adzuna has demand data only; with no supply data the rating is reasoned from volume, employer spread and freshness, and capped at Medium confidence.

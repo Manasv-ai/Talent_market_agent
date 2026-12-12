@@ -41,7 +41,7 @@ flowchart TD
 | `fetch_postings` | A sub-graph where **Gemini decides which `search_jobs` tool calls to make** (one per title variant, paging as needed). Results are merged and de-duplicated by a state reducer. Falls back to a deterministic sweep if the model never calls the tool. |
 | routing | Fewer than `MIN_POSTINGS` (20) title-matching postings → `broaden_search` (wider dates/radius, seniority dropped, related titles added), at most **2** retries, then continue and say so in the brief. |
 | `analyse_batch` | Postings are split into batches of 50 and analysed **in parallel with `Send`**: relevant? canonical title? skills? |
-| `merge_analysis` | Pure Python: relevant counts, recency, top employers, salary median/quartiles, skill counts (once per posting, spelling variants merged). |
+| `merge_analysis` | Pure Python: first a **keyword scan** (`app/skill_scan.py`) adds well-known skills literally named in each relevant posting to what Gemini extracted; then relevant counts, recency, top employers, salary median/quartiles, and skill counts (once per posting, spelling variants merged). |
 | `write_brief` | Gemini picks findings and writes prose from a fixed fact table; numbers in the prose are verified against the facts, otherwise it retries and finally falls back to templates. |
 
 ### State
@@ -66,7 +66,7 @@ pip install -r requirements-dev.txt
 cp .env.example .env            # then fill in GOOGLE_API_KEY, ADZUNA_APP_ID, ADZUNA_APP_KEY
 python -m scripts.check_keys    # confirms both credentials work
 uvicorn app.api:app --reload    # http://localhost:8000
-pytest                          # 33 offline tests (fake Gemini + fake Adzuna)
+pytest                          # 41 offline tests (fake Gemini + fake Adzuna)
 ```
 
 Keys: [Google AI Studio](https://aistudio.google.com/apikey) · [Adzuna signup](https://developer.adzuna.com/signup).
@@ -106,8 +106,11 @@ Abuse protection (your Gemini key pays for each run): per-IP limits (`RUNS_PER_I
 
 ## Known limitations
 
-- **Snippets, not full ads.** Adzuna returns ~500-character descriptions, so skills are under-counted. Scraping
-  full pages is out of scope (site terms).
+- **Snippets, not full ads.** Adzuna returns ~500-character descriptions, so skills are under-counted even after the
+  keyword scan (which only recovers skills that appear in the snippet). Skill findings are capped at Medium and the run notes
+  say so. Scraping full pages is out of scope (site terms).
+- **Skill scan scope.** It matches a fixed list of ~120 well-known skills as whole words. Skills outside the list rely on
+  Gemini. Ambiguous words ("Go", "R", "Excel", "Spring") are only matched in unambiguous forms, which can miss some real uses.
 - **Sample, not census.** Postings are the top results per query, not a random sample. The brief also reports Adzuna's
   total match count for context.
 - **Outlook is demand-side only.** There is no candidate-supply data, so "Hard to fill / Competitive / Favourable" is a
@@ -118,4 +121,5 @@ Abuse protection (your Gemini key pays for each run): per-IP limits (`RUNS_PER_I
 - **Relevance screen.** The "enough postings?" decision uses a title-token screen (cheap, deterministic); final
   relevance is judged by the LLM.
 - **Single process.** Run tracking and rate limits are in memory. A run interrupted mid-flight can be resumed with `/continue`.
-
+- **Not exercised live in development.** The suite uses fakes. Run `python -m scripts.check_keys` and one real scan
+  before relying on it.
