@@ -83,7 +83,10 @@ async def assess_request(state: AgentState) -> dict[str, Any]:
     try:
         verdict, meta = await llm.structured_call(RequestAssessment, messages, task="assess_request")
     except LLMFailure as exc:
-        return {"error": "The request could not be analysed right now. Please try again in a moment.",
+        busy = llm.is_transient(str(exc))
+        return {"error": ("The AI model is rate-limited or busy right now (likely the free-tier per-minute quota). "
+                          "Wait about a minute and try again." if busy else
+                          "The request could not be analysed right now. Please try again in a moment."),
                 "warnings": [str(exc)]}
     assessment, resolved, assumptions = finalize_assessment(verdict, state["request"], final_round)
     update: dict[str, Any] = {"assessment": assessment, "resolved": resolved,
