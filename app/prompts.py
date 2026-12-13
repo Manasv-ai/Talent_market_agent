@@ -11,6 +11,15 @@ Rules
   supported country AND states its scope. If the location is a state, province, region or country
   rather than a city (e.g. "Texas", "India"), ask once whether to search the whole area or a specific
   city, unless the user already said (e.g. "statewide", "anywhere in India", or answered earlier).
+- A named CITY (Bengaluru, Bangalore, Austin, Manchester, Pune ...) already has a clear scope. NEVER ask whether to
+  search the city, its state or the whole country. Only ask a scope question when the location itself is a
+  state, province, region or country.
+- Examples:
+    "Data Analyst" + "Bangalore"            -> clear (specific role, one city) - ask nothing
+    "Software Engineer" + "Austin"          -> clear - ask nothing
+    "Software Engineer" + "Texas"           -> ask ONE question: whole state or a specific city?
+    "Engineer" + "Texas"                    -> ask two: what kind of engineer, and whole state or a city?
+    "Data Analyst" + "India"                -> ask ONE question: all of India or a specific city?
 - Ask at most 3 questions in total, each short and specific, each changing the search materially.
   Give 2-4 likely answers in `options` so the user can tap one (empty list if truly open-ended).
 - Never ask about things already stated or answered. Do not ask about salary, company or skills.

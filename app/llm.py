@@ -11,6 +11,7 @@ Reliability ladder for every structured call
 from __future__ import annotations
 
 import asyncio
+import re
 from functools import lru_cache
 from typing import Callable, TypeVar
 
@@ -28,12 +29,29 @@ class LLMFailure(Exception):
     """Every model/attempt failed to produce valid structured output."""
 
 
+_TRANSIENT = re.compile(r"429|RESOURCE_EXHAUSTED|quota|rate.?limit|too many requests|503|UNAVAILABLE|overloaded|timed? ?out", re.I)
+_sleep = asyncio.sleep          # indirection so tests can run without real waiting
+MAX_TOTAL_BACKOFF = 90.0        # never spend more than this waiting inside one structured call
+
+
+def is_transient(text: str) -> bool:
+    """Rate limit / overload / timeout: waiting helps, rewriting the prompt does not."""
+    return bool(_TRANSIENT.search(text or ""))
+
+
+def _backoff_delay(text: str, n: int) -> float:
+    """Honour Gemini's own 'retry in 23.4s' hint when present, else exponential 4s, 8s, 16s (cap 45s)."""
+    m = re.search(r"retry(?:\s+in|Delay\W+)\s*([0-9.]+)\s*s", text or "", re.I)
+    return min(float(m.group(1)) + 1 if m else 4 * 2 ** (n - 1), 45.0)
+
+
 @lru_cache(maxsize=8)
 def _chat(model: str, temperature: float = 0.0) -> ChatGoogleGenerativeAI:
     s = get_settings()
     return ChatGoogleGenerativeAI(
         model=model,
         google_api_key=s.google_api_key,
+        temperature=temperature,
         max_retries=2,          # transport-level retries (HTTP 429/5xx); our ladder handles bad output
         timeout=s.llm_timeout,
     )
@@ -64,13 +82,15 @@ async def structured_call(
     s = get_settings()
     ladder = [(s.primary_model, False), (s.primary_model, True), (s.fallback_model, False), (s.fallback_model, True)]
     last_error = ""
+    last_transient = False
+    waited = 0.0
     attempts = 0
     for model, is_repair in ladder:
         if is_repair and not last_error:
             continue
         attempts += 1
         prompt = list(messages)
-        if is_repair:
+        if is_repair and not last_transient:   # a rate limit is not the model's mistake: just retry the same prompt
             prompt.append(
                 HumanMessage(
                     content=f"Your previous answer was rejected: {last_error}\n"
@@ -94,6 +114,11 @@ async def structured_call(
             }
         except Exception as exc:  # noqa: BLE001 - any failure moves us down the ladder
             last_error = f"{type(exc).__name__}: {str(exc)[:300]}"
+            last_transient = is_transient(last_error)
+            if last_transient and waited < MAX_TOTAL_BACKOFF and attempts < len(ladder):
+                delay = min(_backoff_delay(str(exc), attempts), MAX_TOTAL_BACKOFF - waited)
+                waited += delay
+                await _sleep(delay)
     raise LLMFailure(f"{task}: all attempts failed ({last_error})")
 
 

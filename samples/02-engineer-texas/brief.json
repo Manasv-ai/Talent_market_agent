@@ -1,0 +1,526 @@
+{
+  "meta": {
+    "thread_id": "8fe0cb7a239b4dd089a4f97c4f89c58d",
+    "generated_at": "2026-12-13T05:21:54+00:00",
+    "data_source": "Adzuna job postings (advertised pay only)",
+    "country": "us",
+    "currency": "USD",
+    "salary_period": "annual"
+  },
+  "request": {
+    "role": "Civil Engineer",
+    "location": "Texas (statewide)",
+    "seniority": "",
+    "work_mode": "any",
+    "submitted": {
+      "role": "Engineer",
+      "location": "Texas",
+      "country": "",
+      "seniority": "",
+      "work_mode": "any",
+      "currency": "",
+      "notes": ""
+    }
+  },
+  "summary": "The talent market for Civil Engineer in Texas features 97 relevant postings from 38 distinct employers. Pay is disclosed in 27.8% of the analyzed postings, offering a median advertised salary of USD 112,500 per year.",
+  "insights": [
+    {
+      "id": "demand_volume",
+      "category": "demand",
+      "text": "Out of 100 unique postings fetched, 97 relevant postings were analyzed.",
+      "confidence": "High",
+      "postings_count": 97,
+      "postings_base": 97,
+      "evidence": [
+        {
+          "id": "us:6001445337",
+          "title": "Civil Engineering Analyst",
+          "company": "Kimley-Horn",
+          "url": "https://www.adzuna.com/details/6001445337?utm_medium=api&utm_source=2a4e5049"
+        },
+        {
+          "id": "us:5999502489",
+          "title": "Civil Engineer in Training",
+          "company": "Wilson & Company",
+          "url": "https://www.adzuna.com/details/5999502489?utm_medium=api&utm_source=2a4e5049"
+        },
+        {
+          "id": "us:5999357518",
+          "title": "Structural/Civil Engineer",
+          "company": "Cephas Consultancy Services Private Limited",
+          "url": "https://www.adzuna.com/details/5999357518?utm_medium=api&utm_source=2a4e5049"
+        }
+      ]
+    },
+    {
+      "id": "recency",
+      "category": "recency",
+      "text": "A total of 12.4% of postings were published in the last 7 days and 52.6% in the last 30.",
+      "confidence": "High",
+      "postings_count": 97,
+      "postings_base": 97,
+      "evidence": [
+        {
+          "id": "us:6001445337",
+          "title": "Civil Engineering Analyst",
+          "company": "Kimley-Horn",
+          "url": "https://www.adzuna.com/details/6001445337?utm_medium=api&utm_source=2a4e5049"
+        },
+        {
+          "id": "us:5999502489",
+          "title": "Civil Engineer in Training",
+          "company": "Wilson & Company",
+          "url": "https://www.adzuna.com/details/5999502489?utm_medium=api&utm_source=2a4e5049"
+        },
+        {
+          "id": "us:5999357518",
+          "title": "Structural/Civil Engineer",
+          "company": "Cephas Consultancy Services Private Limited",
+          "url": "https://www.adzuna.com/details/5999357518?utm_medium=api&utm_source=2a4e5049"
+        }
+      ]
+    },
+    {
+      "id": "employers",
+      "category": "employers",
+      "text": "The top five employers account for 48.5% of postings across 38 distinct employers.",
+      "confidence": "High",
+      "postings_count": 35,
+      "postings_base": 97,
+      "evidence": [
+        {
+          "id": "us:6001445337",
+          "title": "Civil Engineering Analyst",
+          "company": "Kimley-Horn",
+          "url": "https://www.adzuna.com/details/6001445337?utm_medium=api&utm_source=2a4e5049"
+        },
+        {
+          "id": "us:5960522865",
+          "title": "Civil Engineering Analyst",
+          "company": "Kimley-Horn",
+          "url": "https://www.adzuna.com/details/5960522865?utm_medium=api&utm_source=2a4e5049"
+        },
+        {
+          "id": "us:5960522869",
+          "title": "Civil Engineering Analyst",
+          "company": "Kimley-Horn",
+          "url": "https://www.adzuna.com/details/5960522869?utm_medium=api&utm_source=2a4e5049"
+        }
+      ]
+    },
+    {
+      "id": "pay_disclosure",
+      "category": "compensation",
+      "text": "A salary is stated in 27 of 97 relevant postings, representing 27.8%.",
+      "confidence": "High",
+      "postings_count": 27,
+      "postings_base": 97,
+      "evidence": [
+        {
+          "id": "us:5961349608",
+          "title": "Civil Engineer",
+          "company": "AME Engineering",
+          "url": "https://www.adzuna.com/details/5961349608?utm_medium=api&utm_source=2a4e5049"
+        },
+        {
+          "id": "us:5974910017",
+          "title": "Civil Engineer Land Development",
+          "company": "Liberty Personnel Services, Inc",
+          "url": "https://www.adzuna.com/details/5974910017?utm_medium=api&utm_source=2a4e5049"
+        },
+        {
+          "id": "us:5974910058",
+          "title": "Civil Engineer Land Development",
+          "company": "Liberty Personnel Services, Inc",
+          "url": "https://www.adzuna.com/details/5974910058?utm_medium=api&utm_source=2a4e5049"
+        }
+      ]
+    },
+    {
+      "id": "pay_range",
+      "category": "compensation",
+      "text": "The median advertised salary is USD 112,500 per year based on 27 postings that disclose pay.",
+      "confidence": "Medium",
+      "postings_count": 27,
+      "postings_base": 27,
+      "evidence": [
+        {
+          "id": "us:5961349608",
+          "title": "Civil Engineer",
+          "company": "AME Engineering",
+          "url": "https://www.adzuna.com/details/5961349608?utm_medium=api&utm_source=2a4e5049"
+        },
+        {
+          "id": "us:5974910017",
+          "title": "Civil Engineer Land Development",
+          "company": "Liberty Personnel Services, Inc",
+          "url": "https://www.adzuna.com/details/5974910017?utm_medium=api&utm_source=2a4e5049"
+        },
+        {
+          "id": "us:5974910058",
+          "title": "Civil Engineer Land Development",
+          "company": "Liberty Personnel Services, Inc",
+          "url": "https://www.adzuna.com/details/5974910058?utm_medium=api&utm_source=2a4e5049"
+        }
+      ]
+    },
+    {
+      "id": "skill_1",
+      "category": "skills",
+      "text": "PE is requested in 3 of 97 relevant postings, which is 3.1%.",
+      "confidence": "Medium",
+      "postings_count": 3,
+      "postings_base": 97,
+      "evidence": [
+        {
+          "id": "us:5976868007",
+          "title": "Civil Engineer",
+          "company": "Jobot",
+          "url": "https://www.adzuna.com/land/ad/5976868007?se=AlJ-ELX28RGSCe0hnxOY1A&utm_medium=api&utm_source=2a4e5049&v=B331AAA0F01068957CF356E522AA98F46E551CDA"
+        },
+        {
+          "id": "us:5985997211",
+          "title": "Civil Engineer",
+          "company": "Liberty Personnel Services, Inc",
+          "url": "https://www.adzuna.com/details/5985997211?utm_medium=api&utm_source=2a4e5049"
+        },
+        {
+          "id": "us:5989626952",
+          "title": "Civil Engineer PE",
+          "company": "Global Force USA",
+          "url": "https://www.adzuna.com/details/5989626952?utm_medium=api&utm_source=2a4e5049"
+        }
+      ]
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Civil Engineer",
+    "salary_band": {
+      "currency": "USD",
+      "period": "annual",
+      "low": 105000.0,
+      "median": 112500.0,
+      "high": 118500.0,
+      "based_on_postings": 27,
+      "confidence": "Medium"
+    },
+    "top_skills": [
+      {
+        "skill": "PE",
+        "postings_count": 3,
+        "share_pct": 3.1
+      },
+      {
+        "skill": "AutoCAD Civil 3D",
+        "postings_count": 2,
+        "share_pct": 2.1
+      },
+      {
+        "skill": "AutoCAD",
+        "postings_count": 1,
+        "share_pct": 1.0
+      },
+      {
+        "skill": "BIM",
+        "postings_count": 1,
+        "share_pct": 1.0
+      },
+      {
+        "skill": "CAD",
+        "postings_count": 1,
+        "share_pct": 1.0
+      },
+      {
+        "skill": "CADD",
+        "postings_count": 1,
+        "share_pct": 1.0
+      },
+      {
+        "skill": "Civil 3D",
+        "postings_count": 1,
+        "share_pct": 1.0
+      },
+      {
+        "skill": "EPC",
+        "postings_count": 1,
+        "share_pct": 1.0
+      }
+    ]
+  },
+  "hiring_outlook": {
+    "rating": "Competitive",
+    "reason": "Based on demand-side signals only, with 38 distinct employers, 97 relevant postings, and active recent postings, this market is competitive.",
+    "confidence": "Medium"
+  },
+  "market_data": {
+    "demand": {
+      "postings_fetched_unique": 100,
+      "relevant": 97,
+      "irrelevant": 3,
+      "unclassified": 0,
+      "api_reported_matches_largest_query": 272,
+      "distinct_employers": 38,
+      "n_dated": 97,
+      "median_age_days": 28.0,
+      "pct_last_7d": 12.4,
+      "pct_last_30d": 52.6,
+      "newest_age_days": 0.7
+    },
+    "employers": {
+      "top": [
+        {
+          "name": "Kimley-Horn",
+          "postings": 14,
+          "share_pct": 14.4
+        },
+        {
+          "name": "Gpac",
+          "postings": 13,
+          "share_pct": 13.4
+        },
+        {
+          "name": "Baird, Hampton & Brown",
+          "postings": 8,
+          "share_pct": 8.2
+        },
+        {
+          "name": "Jacobs",
+          "postings": 8,
+          "share_pct": 8.2
+        },
+        {
+          "name": "Liberty Personnel Services, Inc",
+          "postings": 4,
+          "share_pct": 4.1
+        },
+        {
+          "name": "SpaceX",
+          "postings": 4,
+          "share_pct": 4.1
+        },
+        {
+          "name": "Jobot",
+          "postings": 3,
+          "share_pct": 3.1
+        },
+        {
+          "name": "RRC Power and Energy",
+          "postings": 3,
+          "share_pct": 3.1
+        }
+      ],
+      "top5_share_pct": 48.5
+    },
+    "compensation": {
+      "currency": "USD",
+      "period": "annual",
+      "postings_disclosing": 27,
+      "disclosure_pct": 27.8,
+      "predicted_excluded": 70,
+      "converted_from_hourly": 0,
+      "outliers_excluded": 0,
+      "median": 112500,
+      "p25": 105000,
+      "p75": 118500,
+      "min": 44029,
+      "max": 336000,
+      "spread_ratio": 0.12
+    },
+    "skills": {
+      "top": [
+        {
+          "skill": "PE",
+          "postings": 3,
+          "share_pct": 3.1
+        },
+        {
+          "skill": "AutoCAD Civil 3D",
+          "postings": 2,
+          "share_pct": 2.1
+        },
+        {
+          "skill": "AutoCAD",
+          "postings": 1,
+          "share_pct": 1.0
+        },
+        {
+          "skill": "BIM",
+          "postings": 1,
+          "share_pct": 1.0
+        },
+        {
+          "skill": "CAD",
+          "postings": 1,
+          "share_pct": 1.0
+        },
+        {
+          "skill": "CADD",
+          "postings": 1,
+          "share_pct": 1.0
+        },
+        {
+          "skill": "Civil 3D",
+          "postings": 1,
+          "share_pct": 1.0
+        },
+        {
+          "skill": "EPC",
+          "postings": 1,
+          "share_pct": 1.0
+        },
+        {
+          "skill": "Excel",
+          "postings": 1,
+          "share_pct": 1.0
+        },
+        {
+          "skill": "GIS",
+          "postings": 1,
+          "share_pct": 1.0
+        },
+        {
+          "skill": "Professional Engineer",
+          "postings": 1,
+          "share_pct": 1.0
+        },
+        {
+          "skill": "Registered Engineer-In-Training",
+          "postings": 1,
+          "share_pct": 1.0
+        }
+      ],
+      "distinct": 12
+    },
+    "titles": {
+      "top": [
+        {
+          "title": "Civil Engineer",
+          "postings": 45
+        },
+        {
+          "title": "Civil Engineering Analyst",
+          "postings": 7
+        },
+        {
+          "title": "Senior Civil Engineer",
+          "postings": 5
+        },
+        {
+          "title": "Graduate Civil Engineer",
+          "postings": 5
+        },
+        {
+          "title": "Airport Civil Engineer",
+          "postings": 5
+        },
+        {
+          "title": "Project Civil Engineer",
+          "postings": 3
+        },
+        {
+          "title": "Civil Engineering Lead",
+          "postings": 3
+        },
+        {
+          "title": "Civil Engineer-in-Training",
+          "postings": 3
+        }
+      ]
+    }
+  },
+  "run_notes": {
+    "questions_asked": [
+      {
+        "question": "What specific engineering discipline are you hiring for?",
+        "answer": "Civil Engineer"
+      },
+      {
+        "question": "Would you like to search statewide in Texas or target a specific city?",
+        "answer": "Texas (statewide)"
+      }
+    ],
+    "assumptions": [
+      "Role specified as Civil Engineer",
+      "Location scope set to statewide in Texas",
+      "Skills combine the model's reading of each ad with a keyword scan of well-known skills (the scan added 0 skill mentions the model had not listed). Shares are still lower bounds: the jobs source supplies only about 500 characters of each ad, so skills mentioned later in the ad are not seen."
+    ],
+    "searches": [
+      {
+        "attempt": 0,
+        "title_keywords": "Civil Engineer",
+        "location": "Texas",
+        "page": 1,
+        "returned": 50,
+        "total_matching": 272
+      },
+      {
+        "attempt": 0,
+        "title_keywords": "Civil Engineer",
+        "location": "Texas",
+        "page": 2,
+        "returned": 50,
+        "total_matching": 272
+      }
+    ],
+    "postings_fetched_unique": 100,
+    "postings_analysed_relevant": 97,
+    "postings_excluded_irrelevant": 3,
+    "postings_unclassified": 0,
+    "search_attempts": 1,
+    "broadening_steps": [],
+    "analysis_batches": {
+      "total": 2,
+      "succeeded": 2,
+      "failed": 0
+    },
+    "salary_notes": [
+      "Salaries are annual, in USD; only employer-advertised pay is used.",
+      "70 Adzuna-predicted salaries were excluded."
+    ],
+    "warnings": [],
+    "models": {
+      "primary": "gemini-2.5-flash",
+      "fallback": "gemini-2.5-flash-lite",
+      "llm_calls": 6,
+      "fallback_used_in_calls": 0,
+      "calls": [
+        {
+          "task": "assess_request",
+          "model": "gemini-2.5-flash",
+          "attempts": 1,
+          "fallback_used": false
+        },
+        {
+          "task": "assess_request",
+          "model": "gemini-2.5-flash",
+          "attempts": 1,
+          "fallback_used": false
+        },
+        {
+          "task": "plan_search",
+          "model": "gemini-2.5-flash",
+          "attempts": 1,
+          "fallback_used": false
+        },
+        {
+          "task": "analyse_batch_1",
+          "model": "gemini-2.5-flash",
+          "attempts": 1,
+          "fallback_used": false
+        },
+        {
+          "task": "analyse_batch_2",
+          "model": "gemini-2.5-flash",
+          "attempts": 1,
+          "fallback_used": false
+        },
+        {
+          "task": "write_brief",
+          "model": "gemini-2.5-flash",
+          "attempts": 2,
+          "fallback_used": false
+        }
+      ]
+    }
+  }
+}
